@@ -1,8 +1,7 @@
 /* =====================================================================
    config.js — TETAPAN FiTSy PWA (satu-satunya fail yang perlu disunting)
    =====================================================================
-   API_URL     : 'https://script.google.com/a/macros/moh.gov.my/s/AKfycbyhCyH4i7PrV5a9YOPys3DT5Y7FnXwS1br4xpHGiOOWVGmFeCrn1Nvu74ovvxDMhn-AWw/exec',
-                 Apps Script > Deploy > Manage deployments > salin "Web app URL".
+   API_URL     : 'https://script.google.com/a/macros/moh.gov.my/s/AKfycbyhCyH4i7PrV5a9YOPys3DT5Y7FnXwS1br4xpHGiOOWVGmFeCrn1Nvu74ovvxDMhn-AWw/exec', 
    VIDEO_INTRO : Video pembukaan (dimainkan di komputer sahaja). Kosongkan ''
                  jika tidak mahu video.
 */
