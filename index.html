@@ -235,6 +235,20 @@
     .modal-card p { margin: 0 0 16px; font-size: .86rem; color: #475569; line-height: 1.5; }
     .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
+    /* ---------------- ARAHAN PASANG APLIKASI (PWA, sebelum dipasang) ---------------- */
+    .pasang-wrap { max-width: var(--maxw); margin: 0 auto; padding: 12px 12px 0; }
+    .pasang-card { position: relative; display: flex; gap: 12px; align-items: flex-start; background: #FFFBEB; border: 1.5px solid #FCD34D; border-radius: 16px; padding: 14px 44px 14px 14px; box-shadow: var(--shadow-sm); }
+    .pasang-ikon { font-size: 1.6rem; line-height: 1; flex-shrink: 0; }
+    .pasang-teks { font-size: .84rem; color: #422006; line-height: 1.5; min-width: 0; }
+    .pasang-teks b.tajuk { display: block; font-size: .92rem; color: var(--navy); margin-bottom: 4px; }
+    .pasang-teks ol { margin: 4px 0 6px; padding-left: 20px; }
+    .pasang-teks li { margin-bottom: 2px; }
+    .pasang-nota { margin: 6px 0 0; font-size: .76rem; color: #78350F; background: rgba(255,184,0,.15); border-radius: 8px; padding: 6px 9px; }
+    .pasang-tutup { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #92400E; font-size: 1rem; cursor: pointer; }
+    .pasang-tutup:hover { background: rgba(146,64,14,.1); }
+    .pasang-card .btn { margin-top: 8px; }
+    @media (min-width: 900px) { .pasang-wrap { padding: 16px 24px 0; } }
+
     /* ---------------- VIDEO PEMBUKAAN (KOMPUTER SAHAJA) ---------------- */
     .intro { position: fixed; inset: 0; z-index: 100; background: #EEF2F5; display: flex; align-items: center; justify-content: center; transition: opacity .6s ease; }
     .intro.hilang { opacity: 0; pointer-events: none; }
@@ -364,6 +378,15 @@
       </div>
     </div>
   </header>
+
+  <!-- ===== ARAHAN PASANG APLIKASI (versi PWA sahaja; hilang selepas dipasang) ===== -->
+  <div id="kotakPasang" class="pasang-wrap" hidden>
+    <div class="pasang-card">
+      <div class="pasang-ikon">📲</div>
+      <div class="pasang-teks" id="pasangTeks"></div>
+      <button type="button" class="pasang-tutup" id="btnPasangTutup" aria-label="Tutup" title="Tutup buat sementara">✕</button>
+    </div>
+  </div>
 
   <!-- ===== SKRIN LOG MASUK ===== -->
   <section id="skrinAuth" class="auth-wrap">
@@ -561,6 +584,9 @@ var KUNCI_TOKEN = 'fitsy_token_v8';
 var KUNCI_EMEL = 'fitsy_emel_terakhir';
 var KUNCI_FON = 'fitsy_saiz_fon';
 var MQ_PC = window.matchMedia('(min-width: 900px)');
+var PASANG = { prompt: null };
+window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); PASANG.prompt = e; kemasKiniPasang(); });
+window.addEventListener('appinstalled', function() { storan('fitsy_dipasang', '1'); PASANG.prompt = null; kemasKiniPasang(); });
 var MQ_KOMPUTER = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)');
 
 var S = {
@@ -668,12 +694,83 @@ function mula() {
   $('inputEmel').value = storan(KUNCI_EMEL);
   pasangPendengar();
   mainIntro();
+  kemasKiniPasang();
+  $('btnPasangTutup').addEventListener('click', function() {
+    storan('fitsy_pasang_tutup', String(Date.now()));
+    $('kotakPasang').hidden = true;
+  });
 
   if (!adaGAS() && !API_URL) {
     paparBorangAuth('Tetapan Belum Lengkap', 'Versi PWA: sila tampal URL Web App Apps Script (.../exec) pada API_URL dalam fail config.js di GitHub. Versi Apps Script: pasang fail ini sebagai Index.html.', false, true);
     return;
   }
   bacaParamURL(muatData);
+}
+
+/* ==================== ARAHAN PASANG APLIKASI (PWA) ==================== */
+function modAplikasi() {
+  return window.matchMedia('(display-mode: standalone)').matches ||
+         window.matchMedia('(display-mode: fullscreen)').matches ||
+         window.navigator.standalone === true;
+}
+
+function jenisPeranti() {
+  var ua = navigator.userAgent || '';
+  if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'IOS';
+  if (/Android/i.test(ua)) return 'ANDROID';
+  return 'PC';
+}
+
+function kemasKiniPasang() {
+  var kotak = $('kotakPasang');
+  if (!kotak) return;
+  var ditutup = Number(storan('fitsy_pasang_tutup') || 0);
+  /* Tidak dipapar: versi Apps Script, sudah dibuka sebagai aplikasi, sudah dipasang, atau ditutup < 3 hari */
+  if (adaGAS() || modAplikasi() || storan('fitsy_dipasang') || (Date.now() - ditutup) < 3 * 86400000) {
+    kotak.hidden = true;
+    return;
+  }
+  var p = jenisPeranti(), html = '';
+  var butang = PASANG.prompt ? '<button type="button" class="btn btn-primary" id="btnPasangSekarang" style="min-height:42px;">📲 Pasang Aplikasi FiTSy</button>' : '';
+
+  if (p === 'IOS') {
+    html = '<b class="tajuk">Pasang FiTSy di iPhone / iPad</b>' +
+      '<ol>' +
+        '<li>Tekan butang <b>Kongsi</b> ⬆️ (Safari: bar bawah skrin · Chrome: bar alamat atas)</li>' +
+        '<li>Pilih <b>Add to Home Screen</b> / <b>Tambah ke Skrin Utama</b></li>' +
+        '<li>Tekan <b>Add</b>, kemudian buka FiTSy dari ikon di skrin utama</li>' +
+      '</ol>' +
+      '<p class="pasang-nota">Selepas dipasang, log masuk dengan <b>kod OTP sekali lagi</b> di dalam aplikasi (sekali sahaja).</p>';
+  } else if (p === 'ANDROID') {
+    html = '<b class="tajuk">Pasang FiTSy di telefon Android</b>' +
+      (butang
+        ? 'Tekan butang di bawah untuk memasang FiTSy di skrin utama telefon anda.<br>' + butang
+        : '<ol>' +
+            '<li>Tekan menu <b>⋮</b> di penjuru kanan atas Chrome</li>' +
+            '<li>Pilih <b>Install app</b> / <b>Add to Home screen</b></li>' +
+            '<li>Tekan <b>Install</b>, kemudian buka FiTSy dari skrin utama</li>' +
+          '</ol>') +
+      '<p class="pasang-nota">Kali pertama menggunakan FiTSy, log masuk dengan <b>kod OTP</b> (sekali sahaja bagi setiap peranti).</p>';
+  } else {
+    html = '<b class="tajuk">Pasang FiTSy di komputer</b>' +
+      (butang
+        ? 'Pasang FiTSy sebagai aplikasi supaya boleh dibuka terus dari desktop / taskbar.<br>' + butang
+        : 'Klik ikon pasang <b>⊕</b> di hujung kanan bar alamat (Chrome / Edge), kemudian pilih <b>Install</b>.') +
+      '<p class="pasang-nota">Kali pertama menggunakan FiTSy, log masuk dengan <b>kod OTP</b> (sekali sahaja bagi setiap peranti).</p>';
+  }
+  $('pasangTeks').innerHTML = html;
+  kotak.hidden = false;
+  var b = $('btnPasangSekarang');
+  if (b) b.addEventListener('click', function() {
+    var ev = PASANG.prompt;
+    if (!ev) return;
+    ev.prompt();
+    ev.userChoice.then(function(pilihan) {
+      if (pilihan && pilihan.outcome === 'accepted') { storan('fitsy_dipasang', '1'); }
+      PASANG.prompt = null;
+      kemasKiniPasang();
+    });
+  });
 }
 
 /* ==================== VIDEO PEMBUKAAN (KOMPUTER SAHAJA) ==================== */
