@@ -3,7 +3,7 @@
    Tukar nombor VERSI setiap kali fail di GitHub dikemas kini supaya
    semua peranti memuat turun versi terbaharu.
    ===================================================================== */
-var VERSI = 'fitsy-v8.2';
+var VERSI = 'fitsy-v8.3';
 var ASET = [
   './',
   './index.html',
