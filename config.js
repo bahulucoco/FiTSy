@@ -5,6 +5,6 @@
    VIDEO_INTRO : Video pembukaan (komputer sahaja). Kosongkan '' jika tidak mahu.
 */
 window.FITSY_KONFIG = {
-  API_URL: 'https://script.google.com/a/macros/moh.gov.my/s/AKfycbyhCyH4i7PrV5a9YOPys3DT5Y7FnXwS1br4xpHGiOOWVGmFeCrn1Nvu74ovvxDMhn-AWw/exec',
+  API_URL: 'https://script.google.com/a/macros/moh.gov.my/s/AKfycbz2-hM_WTka8mSjYzhjZmXHzXNosOfpWLHknFEhNrRQ-8dAvAydKeiIbHWkCE4s1l-XXA/exec',
   VIDEO_INTRO: 'intro.mp4'
 };
