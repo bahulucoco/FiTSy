@@ -687,7 +687,7 @@ var KUNCI_EMEL = 'fitsy_emel_terakhir';
 var KUNCI_FON = 'fitsy_saiz_fon';
 var MQ_PC = window.matchMedia('(min-width: 900px)');
 var PASANG = { prompt: null };
-window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); PASANG.prompt = e; kemasKiniPasang(); });
+window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); PASANG.prompt = e; /* Chrome hanya hantar isyarat ini jika FiTSy BELUM dipasang: buang tanda lama (aplikasi telah dipadam) */ storan('fitsy_dipasang', null); kemasKiniPasang(); });
 window.addEventListener('appinstalled', function() { storan('fitsy_dipasang', '1'); PASANG.prompt = null; kemasKiniPasang(); });
 var MQ_KOMPUTER = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)');
 
