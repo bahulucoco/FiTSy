@@ -259,6 +259,45 @@
 
     .watermark { text-align: right; padding-right: 4px; font-size: .68rem; font-weight: 600; letter-spacing: .06em; color: #BAC4D0; margin: 10px 0 4px; user-select: none; pointer-events: none; }
 
+    /* ---------------- PENTADBIR (KOMPUTER SAHAJA) ---------------- */
+    .nav-subhead { display: none; }
+    .nav-item.pc-sahaja { display: none; }
+    .tag-tutup { background: #FEF3C7; color: #92400E; }
+    .tag-lupus { background: #E2E8F0; color: #475569; }
+    .tag-aktif { background: var(--green-bg); color: var(--green); }
+    .tag-peranan { background: #E0E7FF; color: var(--navy); margin: 1px 2px 1px 0; display: inline-block; }
+    .hasil-item.mati { cursor: not-allowed; background: #F8FAFC; }
+    .hasil-item.mati:hover { background: #F8FAFC; }
+    .chip-mati { background: #F1F5F9; color: #64748B; border: 1px solid #E2E8F0; font-size: .7rem; font-weight: 800; padding: 5px 10px; border-radius: 9px; white-space: nowrap; }
+    .admin-toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .admin-toolbar input { flex: 1; }
+    .admin-toolbar select { width: 200px; flex-shrink: 0; }
+    .jadual-wrap { border: 1px solid var(--border); border-radius: 14px; overflow: auto; max-height: calc(100vh - 330px); min-height: 200px; }
+    table.jadual { width: 100%; border-collapse: collapse; font-size: .84rem; }
+    .jadual th { position: sticky; top: 0; z-index: 1; background: #F4F7FB; color: #334155; text-align: left; font-size: .74rem; font-weight: 800; padding: 10px 12px; border-bottom: 2px solid var(--border); white-space: nowrap; }
+    .jadual td { padding: 10px 12px; border-bottom: 1px solid #EEF2F7; vertical-align: middle; }
+    .jadual tr:hover td { background: #FAFCFF; }
+    .jadual tr.redup td { color: #94A3B8; }
+    .jadual .kod { font-weight: 800; color: var(--navy); white-space: nowrap; }
+    .jadual .kecil { font-size: .72rem; color: var(--muted); }
+    .jadual .tindakan { white-space: nowrap; text-align: right; }
+    .jadual .tindakan .btn { margin-left: 4px; }
+    .btn-xs { min-height: 30px; padding: 5px 10px; font-size: .74rem; border-radius: 8px; }
+    .btn-merah { background: var(--red-bg); color: var(--red); border: 1px solid #FCA5A5; }
+    .btn-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid #FCD34D; }
+    .admin-info { font-size: .78rem; color: var(--muted); margin: 8px 2px 0; }
+    .borang .field { margin-bottom: 12px; }
+    .borang .baris2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .peranan-pilih { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .peranan-pilih label { display: flex; gap: 9px; align-items: flex-start; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; cursor: pointer; margin: 0; font-weight: 700; color: var(--text); }
+    .peranan-pilih label small { display: block; font-weight: 500; color: var(--muted); font-size: .72rem; margin-top: 2px; }
+    .peranan-pilih label:has(input:checked) { border-color: var(--blue); background: #F5F9FF; }
+    .modal-card.lebar { max-width: 620px; }
+    .modal-card .alert { margin-top: 4px; }
+    input[readonly] { background: #F1F5F9; color: var(--muted); }
+    textarea { width: 100%; min-height: 70px; padding: 11px 13px; font: inherit; font-size: .95rem; border: 1.5px solid var(--border); border-radius: 12px; outline: none; resize: vertical; }
+    textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,84,166,.14); }
+
     /* ================= TELEFON SAHAJA ================= */
     @media (max-width: 899px) {
       input[type=text], input[type=email], input[type=search], select { font-size: 16px; } /* elak zum automatik iOS */
@@ -300,6 +339,8 @@
       .nav-item:hover { background: #F8FAFC; color: var(--navy); }
       .nav-item.active { border-left-color: var(--gold); }
       .nav-badge { position: static; margin-left: auto; font-size: .7rem; padding: 2px 8px; }
+      .nav-subhead { display: block; font-size: .66rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; padding: 14px 10px 6px; border-top: 1px solid #EEF2F7; margin-top: 6px; }
+      .nav-item.pc-sahaja { display: flex; }
       .nav-foot { display: block; margin-top: 10px; padding: 12px 10px 4px; border-top: 1px solid #EEF2F7; font-size: .76rem; color: var(--muted); line-height: 1.6; }
       .nav-foot .watermark { text-align: left; padding: 0; margin: 8px 0 0; }
 
@@ -344,6 +385,8 @@
     <symbol id="icPinjam" viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></symbol>
     <symbol id="icPulang" viewBox="0 0 24 24"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></symbol>
     <symbol id="icSah" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z"/></symbol>
+    <symbol id="icPegawai" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></symbol>
+    <symbol id="icFolder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7zM8 13h8"/></symbol>
     <symbol id="icJejak" viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/></symbol>
     <symbol id="icKeluar" viewBox="0 0 24 24"><path d="M15 17l5-5-5-5M20 12H9M12 21H6a2 2 0 01-2-2V5a2 2 0 012-2h6"/></symbol>
     <symbol id="icMuat" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></symbol>
@@ -442,6 +485,9 @@
       <button type="button" class="nav-item" data-tab="PULANG"><svg class="ic"><use href="#icPulang"/></svg><span>Pulang</span><span id="badgePulang" class="nav-badge bg-red" hidden>0</span></button>
       <button type="button" class="nav-item" data-tab="PENGESAHAN" id="navPengesahan" hidden><svg class="ic"><use href="#icSah"/></svg><span>Sahkan</span><span id="badgePengesahan" class="nav-badge bg-gold" hidden>0</span></button>
       <button type="button" class="nav-item" data-tab="JEJAK"><svg class="ic"><use href="#icJejak"/></svg><span>Jejak</span><span id="badgeJejak" class="nav-badge bg-blue" hidden>0</span></button>
+      <div class="nav-subhead" id="navSubAdmin" hidden>Pentadbir</div>
+      <button type="button" class="nav-item pc-sahaja" data-tab="PEGAWAI" id="navPegawai" hidden><svg class="ic"><use href="#icPegawai"/></svg><span>Pegawai</span></button>
+      <button type="button" class="nav-item pc-sahaja" data-tab="FAIL" id="navFailAdmin" hidden><svg class="ic"><use href="#icFolder"/></svg><span>Senarai Fail</span></button>
       <div class="nav-foot">
         <span id="navFail">0</span> fail berdaftar
         <div class="watermark">VC.bahulucoco</div>
@@ -553,12 +599,68 @@
         </div>
       </section>
 
+      <!-- TAB PENTADBIR: PEGAWAI (komputer sahaja) -->
+      <section id="skrinPegawai" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">👥 Pengurusan Pegawai</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="btnTambahPegawai" style="min-height:40px;border-bottom-width:2px;">+ Tambah Pegawai</button>
+          </div>
+          <div class="admin-toolbar">
+            <input type="search" id="cariPegawai" placeholder="Cari nama, emel atau unit..." autocomplete="off">
+            <select id="tapisPegawai">
+              <option value="">Semua pegawai</option>
+              <option value="AKTIF">Aktif sahaja</option>
+              <option value="TIDAK AKTIF">Tidak Aktif sahaja</option>
+              <option value="PENTADBIR">Pentadbir</option>
+              <option value="PENJAGA BILIK FAIL">Penjaga Bilik Fail</option>
+              <option value="PENJAGA FAIL SULIT">Penjaga Fail Sulit</option>
+            </select>
+          </div>
+          <div class="jadual-wrap"><table class="jadual"><thead><tr><th>Bil.</th><th>Nama Pegawai</th><th>Emel</th><th>Peranan</th><th>Unit</th><th>Status</th><th>Pinjaman</th><th></th></tr></thead><tbody id="jadualPegawai"></tbody></table></div>
+          <div class="admin-info" id="infoPegawai"></div>
+        </div>
+      </section>
+
+      <!-- TAB PENTADBIR: SENARAI FAIL (komputer sahaja) -->
+      <section id="skrinFailAdmin" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">🗂️ Pengurusan Senarai Fail</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="btnBukaFail" style="min-height:40px;border-bottom-width:2px;">+ Buka Fail Baharu</button>
+          </div>
+          <div class="admin-toolbar">
+            <input type="search" id="cariFailAdmin" placeholder="Cari kod fail atau tajuk perkara..." autocomplete="off">
+            <select id="tapisFailAdmin">
+              <option value="">Semua status</option>
+              <option value="AKTIF">Aktif</option>
+              <option value="TUTUP">Tutup</option>
+              <option value="LUPUS">Lupus</option>
+              <option value="SULIT">Peringkat SULIT</option>
+            </select>
+          </div>
+          <div class="jadual-wrap"><table class="jadual"><thead><tr><th>Kod Fail</th><th>Siri</th><th>Peringkat</th><th>Tajuk / Perkara</th><th>Status</th><th>Lokasi Semasa</th><th></th></tr></thead><tbody id="jadualFailAdmin"></tbody></table></div>
+          <div class="admin-info" id="infoFailAdmin">AKTIF & TUTUP: boleh dipinjam · LUPUS: dilihat sahaja, tidak boleh dipinjam · SULIT: prosedur manual (tidak boleh dipinjam melalui FiTSy).</div>
+        </div>
+      </section>
+
       <div class="watermark">VC.bahulucoco</div>
     </main>
   </div>
 
   <!-- Toast & Modal -->
   <div id="toast" class="toast" hidden role="status"></div>
+  <div id="modalBorang" class="modal" hidden>
+    <div class="modal-card lebar" role="dialog" aria-modal="true">
+      <h3 id="borangTajuk"></h3>
+      <div id="borangIsi" class="borang"></div>
+      <div id="borangRalat" class="alert error" hidden></div>
+      <div class="modal-btns">
+        <button type="button" class="btn btn-ghost" id="borangBatal">Batal</button>
+        <button type="button" class="btn btn-primary" id="borangSimpan" style="min-height:44px;">Simpan</button>
+      </div>
+    </div>
+  </div>
   <div id="modal" class="modal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true">
       <h3 id="modalTajuk"></h3>
@@ -592,7 +694,7 @@ var MQ_KOMPUTER = window.matchMedia('(min-width: 900px) and (hover: hover) and (
 var S = {
   data: null, token: '', bakul: [],
   cariCache: [], pulangCache: [], sahCache: [], jejakCache: [],
-  skopPulang: 'SAYA', modJejak: 'LUAR', tab: 'PINJAM', pilihPulang: {},
+  skopPulang: 'SAYA', modJejak: 'LUAR', tab: 'PINJAM', pilihPulang: {}, admin: { pegawai: null, fail: null, peranan: [] },
   param: { kod: '', jilid: '', tab: '' }, sudahParam: false,
   emelOTP: '', introAktif: false, pemasaIntro: null, pemasaToast: null, pemasaLambat: null, pemasaSemula: null, fon: 15
 };
@@ -866,6 +968,14 @@ function pasangPendengar() {
   $('inputCariSah').addEventListener('input', renderPengesahan);
   $('inputCariJejak').addEventListener('input', renderJejak);
   $('toast').addEventListener('click', function() { this.hidden = true; });
+  /* Pentadbir */
+  $('btnTambahPegawai').addEventListener('click', function() { borangPegawai(null); });
+  $('btnBukaFail').addEventListener('click', function() { borangFail(null); });
+  $('cariPegawai').addEventListener('input', renderPegawai);
+  $('tapisPegawai').addEventListener('change', renderPegawai);
+  $('cariFailAdmin').addEventListener('input', renderFailAdmin);
+  $('tapisFailAdmin').addEventListener('change', renderFailAdmin);
+  MQ_PC.addEventListener ? MQ_PC.addEventListener('change', kemasKiniNavAdmin) : MQ_PC.addListener(kemasKiniNavAdmin);
 
   /* Tindakan dinamik (delegasi) */
   document.addEventListener('click', function(e) {
@@ -878,6 +988,9 @@ function pasangPendengar() {
       case 'pulang': var p = S.pulangCache[i]; if (p) hantarPulang([p], b); break;
       case 'sahkan': var s = S.sahCache[i]; if (s) hantarSah([s], b); break;
       case 'pintas': var j = S.jejakCache[i]; if (j) { tambahKeBakul(j.kod, j.perkara, j.peringkat, ''); tukarTab('PINJAM'); } break;
+      case 'editPegawai': borangPegawai(Number(b.dataset.row)); break;
+      case 'editFail': borangFail(b.dataset.kod); break;
+      case 'statusFail': tukarStatusFail(b.dataset.kod, b.dataset.status, b); break;
     }
   });
   document.addEventListener('change', function(e) {
@@ -1032,13 +1145,19 @@ function paparApp() {
   $('skrinAuth').hidden = true; $('skrinApp').hidden = false; $('userChip').hidden = false;
   $('userNama').textContent = u.nama; $('userEmel').textContent = u.emel; $('brandUser').textContent = u.nama;
   var badge = $('roleBadge');
-  badge.textContent = d.isPenjaga ? 'PENJAGA FAIL' : 'ANGGOTA';
-  badge.className = 'role-badge' + (d.isPenjaga ? ' penjaga' : '');
+  var pendek = { 'ANGGOTA': 'ANGGOTA', 'PENJAGA BILIK FAIL': 'PENJAGA FAIL', 'PENJAGA FAIL SULIT': 'PENJAGA SULIT', 'PENTADBIR': 'PENTADBIR' };
+  var senaraiP = (Array.isArray(u.peranan) ? u.peranan : [u.peranan]).filter(Boolean);
+  var utama = d.isPentadbir ? 'PENTADBIR' : d.isPenjaga ? 'PENJAGA BILIK FAIL' : d.isPenjagaSulit ? 'PENJAGA FAIL SULIT' : 'ANGGOTA';
+  var lain = senaraiP.filter(function(x) { return x !== utama && x !== 'ANGGOTA'; }).length;
+  badge.textContent = pendek[utama] + (lain ? ' +' + lain : '');
+  badge.title = 'Peranan: ' + senaraiP.join(', ');
+  badge.className = 'role-badge' + (utama !== 'ANGGOTA' ? ' penjaga' : '');
   $('navPengesahan').hidden = !d.isPenjaga;
   $('kotakWakil').hidden = !d.isPenjaga;
   $('kotakSkopPulang').hidden = !d.isPenjaga;
   if (d.isPenjaga) isiWakil(); else S.skopPulang = 'SAYA';
-  $('navFail').textContent = d.senaraiFail.length;
+  $('navFail').textContent = d.senaraiFail.filter(function(f) { return f.peringkat !== 'SULIT'; }).length;
+  kemasKiniNavAdmin();
 
   renderSemua();
   if (!S.sudahParam) { S.sudahParam = true; if (urusParam()) return; }
@@ -1059,7 +1178,7 @@ function isiWakil() {
   var semasa = sel.value || String(S.data.pengguna.row);
   sel.innerHTML = S.data.senaraiPegawaiAktif.map(function(p) {
     return '<option value="' + p.id + '"' + (String(p.id) === semasa ? ' selected' : '') + '>' +
-      esc(p.nama) + (p.id === S.data.pengguna.row ? ' (Saya)' : '') + (p.peranan === 'PENJAGA BILIK FAIL' ? ' — Penjaga Fail' : '') + '</option>';
+      esc(p.nama) + (p.id === S.data.pengguna.row ? ' (Saya)' : '') + ([].concat(p.peranan).indexOf('PENJAGA BILIK FAIL') !== -1 ? ' — Penjaga Fail' : '') + '</option>';
   }).join('');
 }
 
@@ -1070,7 +1189,7 @@ function kemasKiniStatistik() {
   var belumSah = r.filter(function(x) { return x.statusSemasa === 'PULANG - BELUM DISAHKAN' && (d.isPenjaga || x.milikSaya); }).length;
   var kodLuar = {};
   r.forEach(function(x) { kodLuar[x.kod.toUpperCase()] = 1; });
-  var tersedia = Math.max(0, d.senaraiFail.length - Object.keys(kodLuar).length);
+  var tersedia = d.senaraiFail.filter(function(f) { return bolehPinjam(f) && !kodLuar[f.kod.toUpperCase()]; }).length;
 
   $('statPinjamSaya').textContent = pinjamSaya.length;
   $('statLewatSaya').textContent = lewatSaya ? lewatSaya + ' lewat' : '';
@@ -1098,10 +1217,14 @@ function klikStat(goto) {
 
 function tukarTab(tab) {
   if (tab === 'PENGESAHAN' && !S.data.isPenjaga) tab = 'PULANG';
+  if ((tab === 'PEGAWAI' || tab === 'FAIL') && !(S.data.isPentadbir && MQ_PC.matches)) tab = 'PINJAM';
   S.tab = tab;
   document.querySelectorAll('.nav-item').forEach(function(b) { b.classList.toggle('active', b.dataset.tab === tab); });
-  var peta = { PINJAM: 'skrinPinjam', PULANG: 'skrinPulang', PENGESAHAN: 'skrinPengesahan', JEJAK: 'skrinJejak' };
+  var peta = { PINJAM: 'skrinPinjam', PULANG: 'skrinPulang', PENGESAHAN: 'skrinPengesahan', JEJAK: 'skrinJejak', PEGAWAI: 'skrinPegawai', FAIL: 'skrinFailAdmin' };
   Object.keys(peta).forEach(function(t) { $(peta[t]).hidden = t !== tab; });
+  document.querySelector('.stats').hidden = (tab === 'PEGAWAI' || tab === 'FAIL');
+  if (tab === 'PEGAWAI') muatPegawai(false);
+  if (tab === 'FAIL') muatFailAdmin(false);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1125,6 +1248,7 @@ function urusParam() {
     return true;
   }
   var f = d.senaraiFail.filter(function(x) { return x.kod.toUpperCase() === K; })[0];
+  if (f && !bolehPinjam(f)) { toast(sebabTidakBoleh(f), 'warn'); return false; }
   if (f) { tambahKeBakul(f.kod, f.perkara, f.peringkat, p.jilid); tukarTab('PINJAM'); return true; }
   toast('Kod fail ' + p.kod + ' tidak ditemui atau terhad (SULIT) — sila rujuk Penjaga Bilik Fail.', 'warn');
   return false;
@@ -1149,14 +1273,20 @@ function tapisCari() {
       : '';
     return;
   }
+  /* Fail SULIT tidak boleh dipinjam melalui FiTSy: tidak dipaparkan dalam carian pinjaman */
   S.cariCache = S.data.senaraiFail.filter(function(f) {
-    return f.kod.toUpperCase().indexOf(q) !== -1 || (f.perkara || '').toUpperCase().indexOf(q) !== -1;
+    return f.peringkat !== 'SULIT' && (f.kod.toUpperCase().indexOf(q) !== -1 || (f.perkara || '').toUpperCase().indexOf(q) !== -1);
   }).slice(0, 50);
   if (!S.cariCache.length) { bekas.innerHTML = '<div class="hint">Tiada fail ditemui bagi "' + esc(q) + '".</div>'; return; }
   bekas.innerHTML = S.cariCache.map(function(f, i) {
     var dlmBakul = S.bakul.some(function(b) { return b.kodFail.toUpperCase() === f.kod.toUpperCase(); });
+    if (f.statusFail === 'LUPUS') {
+      return '<div class="hasil-item mati">' +
+        '<div><div class="hasil-kod">' + esc(f.kod) + ' ' + tagStatusFail(f) + '</div><div class="hasil-sub">' + esc(f.perkara || '-') + '</div></div>' +
+        '<div class="hasil-kanan"><span class="chip-mati">Tidak boleh dipinjam</span></div></div>';
+    }
     return '<button type="button" class="hasil-item" data-act="tambah" data-idx="' + i + '">' +
-      '<div><div class="hasil-kod">' + esc(f.kod) + (f.peringkat === 'SULIT' ? ' <span class="tag tag-sulit">SULIT</span>' : '') + '</div>' +
+      '<div><div class="hasil-kod">' + esc(f.kod) + ' ' + tagStatusFail(f) + '</div>' +
       '<div class="hasil-sub">' + esc(f.perkara || '-') + '</div></div>' +
       '<div class="hasil-kanan">' + statusKod(f.kod) +
       '<span class="chip-tambah' + (dlmBakul ? ' ada' : '') + '">' + (dlmBakul ? '✓ Dalam bakul' : '+ Tambah') + '</span></div>' +
@@ -1164,7 +1294,22 @@ function tapisCari() {
   }).join('');
 }
 
+function bolehPinjam(f) { return f && f.peringkat !== 'SULIT' && f.statusFail !== 'LUPUS'; }
+function sebabTidakBoleh(f) {
+  if (f.peringkat === 'SULIT') return 'Fail ' + f.kod + ' berperingkat SULIT dan menggunakan prosedur manual. Sila rujuk Penjaga Fail Sulit.';
+  return 'Fail ' + f.kod + ' telah DILUPUSKAN dan tidak boleh dipinjam.';
+}
+function tagStatusFail(f) {
+  var t = '';
+  if (f.peringkat === 'SULIT') t += '<span class="tag tag-sulit">SULIT</span> ';
+  if (f.statusFail === 'TUTUP') t += '<span class="tag tag-tutup">TUTUP</span>';
+  if (f.statusFail === 'LUPUS') t += '<span class="tag tag-lupus">LUPUS</span>';
+  return t;
+}
+
 function tambahKeBakul(kod, perkara, peringkat, jilid) {
+  var fi = S.data.senaraiFail.filter(function(x) { return x.kod.toUpperCase() === String(kod).toUpperCase(); })[0];
+  if (fi && !bolehPinjam(fi)) { toast(sebabTidakBoleh(fi), 'warn'); return; }
   /* Lalai: JLD. TERKINI (boleh ditukar dalam bakul) */
   var j = String(jilid || '').trim().toUpperCase();
   if (!j || S.data.senaraiJilid.indexOf(j) === -1) j = 'JLD. TERKINI';
@@ -1422,7 +1567,17 @@ function renderJejak() {
 
   bekas.innerHTML = S.jejakCache.map(function(f, i) {
     var rek = d.rekodBelumSelesai.filter(function(p) { return p.kod.toUpperCase() === f.kod.toUpperCase(); });
-    var sulit = f.peringkat === 'SULIT' ? ' <span class="tag tag-sulit">SULIT</span>' : '';
+    var sulit = ' ' + tagStatusFail(f);
+    if (!bolehPinjam(f)) {
+      var nota = f.peringkat === 'SULIT'
+        ? '🔒 Rujukan sahaja — pinjaman fail SULIT menggunakan <b>prosedur manual</b>.'
+        : '🗃️ Fail telah <b>dilupuskan</b>. Rekod dipaparkan untuk rujukan sahaja.';
+      return '<div class="loan-card">' +
+        '<div class="loan-header"><div class="loan-kod">' + esc(f.kod) + '</div>' + tagStatusFail(f) + '</div>' +
+        '<div class="loan-perkara">' + esc(f.perkara || '-') + '</div>' +
+        '<div class="holder-box" style="border-left-color:#94A3B8;background:#F8FAFC;">' + nota + '</div>' +
+      '</div>';
+    }
     if (rek.length) {
       var semuaPending = rek.every(function(p) { return p.statusSemasa === 'PULANG - BELUM DISAHKAN'; });
       var info = rek.map(function(p) {
@@ -1443,6 +1598,197 @@ function renderJejak() {
       '<button type="button" class="btn btn-outline btn-sm btn-block" style="margin-top:8px;" data-act="pintas" data-idx="' + i + '">+ Tambah Ke Bakul</button>' +
     '</div>';
   }).join('');
+}
+
+/* ==================== PENTADBIR (KOMPUTER SAHAJA) ==================== */
+function kemasKiniNavAdmin() {
+  if (!S.data) return;
+  var boleh = !!S.data.isPentadbir && MQ_PC.matches;
+  $('navSubAdmin').hidden = !boleh; $('navPegawai').hidden = !boleh; $('navFailAdmin').hidden = !boleh;
+  if (!boleh && (S.tab === 'PEGAWAI' || S.tab === 'FAIL')) tukarTab('PINJAM');
+}
+
+function segarSenyap() {
+  panggilAPI('muatData', {}).then(function(res) {
+    if (res && res.dibenarkan) { S.data = res; kemasKiniStatistik(); tapisCari(); renderBakul(); renderPulang(); renderPengesahan(); renderJejak(); }
+  }).catch(function() {});
+}
+
+function bukaBorang(tajuk, html, labelSimpan, simpan) {
+  $('borangTajuk').textContent = tajuk;
+  $('borangIsi').innerHTML = html;
+  $('borangRalat').hidden = true;
+  var btn = $('borangSimpan');
+  btn.textContent = labelSimpan || 'Simpan'; btn.disabled = false; delete btn.dataset.asal;
+  $('modalBorang').hidden = false;
+  var pertama = $('borangIsi').querySelector('input:not([readonly]),select,textarea');
+  if (pertama) setTimeout(function() { pertama.focus(); }, 50);
+  $('borangBatal').onclick = function() { $('modalBorang').hidden = true; };
+  btn.onclick = function() {
+    $('borangRalat').hidden = true;
+    sibuk(btn, 'Menyimpan...');
+    Promise.resolve().then(simpan).then(function() {
+      siap(btn); $('modalBorang').hidden = true;
+    }).catch(function(err) {
+      siap(btn);
+      if (err && err.sesiTamat) { $('modalBorang').hidden = true; return; }
+      $('borangRalat').textContent = (err && err.message) || String(err); $('borangRalat').hidden = false;
+    });
+  };
+}
+function nilai(id) { var e = $(id); return e ? e.value.trim() : ''; }
+
+/* ---------- Pegawai ---------- */
+var LABEL_PERANAN = {
+  'ANGGOTA': ['Anggota', 'Pinjam, pulang & jejak fail'],
+  'PENJAGA BILIK FAIL': ['Penjaga Bilik Fail', 'Sahkan pemulangan, pinjam bagi pihak pegawai, terima emel'],
+  'PENJAGA FAIL SULIT': ['Penjaga Fail Sulit', 'Boleh melihat senarai fail SULIT (rujukan sahaja)'],
+  'PENTADBIR': ['Pentadbir', 'Urus pegawai & senarai fail (komputer sahaja)']
+};
+
+function muatPegawai(paksa) {
+  if (S.admin.pegawai && !paksa) { renderPegawai(); return; }
+  $('jadualPegawai').innerHTML = '<tr><td colspan="8" class="kecil" style="text-align:center;padding:30px;">Memuatkan senarai pegawai...</td></tr>';
+  panggilAPI('adminPegawai', {}).then(function(res) {
+    S.admin.pegawai = res.senarai; S.admin.peranan = res.senaraiPeranan; renderPegawai();
+  }).catch(ralatTindakan);
+}
+
+function renderPegawai() {
+  var senarai = S.admin.pegawai || [];
+  var q = $('cariPegawai').value.trim().toUpperCase(), t = $('tapisPegawai').value;
+  var padan = senarai.filter(function(u) {
+    if (t === 'AKTIF' || t === 'TIDAK AKTIF') { if (u.status !== t) return false; }
+    else if (t && u.peranan.indexOf(t) === -1) return false;
+    return !q || (u.nama + ' ' + u.emel + ' ' + u.unit).toUpperCase().indexOf(q) !== -1;
+  });
+  $('infoPegawai').textContent = padan.length + ' daripada ' + senarai.length + ' pegawai · ' +
+    senarai.filter(function(u) { return u.status === 'AKTIF'; }).length + ' aktif';
+  if (!padan.length) { $('jadualPegawai').innerHTML = '<tr><td colspan="8" class="kecil" style="text-align:center;padding:30px;">Tiada pegawai ditemui.</td></tr>'; return; }
+  $('jadualPegawai').innerHTML = padan.map(function(u, i) {
+    var saya = u.row === S.data.pengguna.row;
+    return '<tr class="' + (u.status !== 'AKTIF' ? 'redup' : '') + '">' +
+      '<td class="kecil">' + (i + 1) + '</td>' +
+      '<td><b>' + esc(u.nama) + '</b>' + (saya ? ' <span class="kecil">(Saya)</span>' : '') + '</td>' +
+      '<td>' + esc(u.emel || '—') + '</td>' +
+      '<td>' + u.peranan.map(function(p) { return '<span class="tag tag-peranan">' + esc(LABEL_PERANAN[p] ? LABEL_PERANAN[p][0] : p) + '</span>'; }).join('') + '</td>' +
+      '<td class="kecil">' + esc(u.unit || '—') + '</td>' +
+      '<td>' + (u.status === 'AKTIF' ? '<span class="tag tag-aktif">AKTIF</span>' : '<span class="tag tag-late">TIDAK AKTIF</span>') + '</td>' +
+      '<td class="kecil" style="text-align:center;">' + (u.pinjamanAktif || 0) + '</td>' +
+      '<td class="tindakan"><button type="button" class="btn btn-outline btn-xs" data-act="editPegawai" data-row="' + u.row + '">Kemaskini</button></td>' +
+    '</tr>';
+  }).join('');
+}
+
+function borangPegawai(row) {
+  var u = row ? (S.admin.pegawai || []).filter(function(x) { return x.row === row; })[0] : null;
+  var p = u ? u.peranan : ['ANGGOTA'];
+  var senaraiPeranan = S.admin.peranan.length ? S.admin.peranan : Object.keys(LABEL_PERANAN);
+  var html =
+    '<div class="field"><label for="fpNama">Nama Pegawai</label><input type="text" id="fpNama" value="' + esc(u ? u.nama : '') + '" placeholder="Nama penuh seperti dalam rekod"></div>' +
+    '<div class="baris2">' +
+      '<div class="field"><label for="fpEmel">Emel (log masuk OTP)</label><input type="email" id="fpEmel" value="' + esc(u ? u.emel : '') + '" placeholder="nama@moh.gov.my atau Gmail"></div>' +
+      '<div class="field"><label for="fpUnit">Unit / Seksyen (pilihan)</label><input type="text" id="fpUnit" value="' + esc(u ? u.unit : '') + '"></div>' +
+    '</div>' +
+    '<div class="field"><label for="fpStatus">Status Akaun</label><select id="fpStatus">' +
+      ['AKTIF', 'TIDAK AKTIF'].map(function(st) { return '<option' + ((u ? u.status : 'AKTIF') === st ? ' selected' : '') + '>' + st + '</option>'; }).join('') +
+    '</select></div>' +
+    '<div class="field"><label>Peranan Sistem (boleh pilih lebih daripada satu)</label><div class="peranan-pilih">' +
+      senaraiPeranan.map(function(r) {
+        var l = LABEL_PERANAN[r] || [r, ''];
+        return '<label><input type="checkbox" class="cb" name="fpPeranan" value="' + esc(r) + '"' + (p.indexOf(r) !== -1 ? ' checked' : '') + '><span>' + esc(l[0]) + '<small>' + esc(l[1]) + '</small></span></label>';
+      }).join('') +
+    '</div></div>';
+  bukaBorang(u ? 'Kemaskini Pegawai' : 'Tambah Pegawai Baharu', html, u ? 'Simpan Perubahan' : 'Tambah Pegawai', function() {
+    var peranan = Array.prototype.slice.call(document.querySelectorAll('input[name=fpPeranan]:checked')).map(function(c) { return c.value; });
+    return panggilAPI('adminSimpanPegawai', { pegawai: { row: u ? u.row : 0, nama: nilai('fpNama'), emel: nilai('fpEmel'), unit: nilai('fpUnit'), status: $('fpStatus').value, peranan: peranan } })
+      .then(function(res) {
+        S.admin.pegawai = res.senarai; renderPegawai(); toast('✅ ' + res.mesej, 'success');
+        if (u && u.row === S.data.pengguna.row) segarSenyap();
+      });
+  });
+}
+
+/* ---------- Senarai Fail ---------- */
+function muatFailAdmin(paksa) {
+  if (S.admin.fail && !paksa) { renderFailAdmin(); return; }
+  $('jadualFailAdmin').innerHTML = '<tr><td colspan="7" class="kecil" style="text-align:center;padding:30px;">Memuatkan senarai fail...</td></tr>';
+  panggilAPI('adminFail', {}).then(function(res) { S.admin.fail = res.senarai; renderFailAdmin(); }).catch(ralatTindakan);
+}
+
+function renderFailAdmin() {
+  var senarai = S.admin.fail || [];
+  var q = $('cariFailAdmin').value.trim().toUpperCase(), t = $('tapisFailAdmin').value;
+  var padan = senarai.filter(function(f) {
+    if (t === 'SULIT') { if (f.peringkat !== 'SULIT') return false; }
+    else if (t && f.statusFail !== t) return false;
+    return !q || (f.kod + ' ' + f.perkara + ' ' + f.siri).toUpperCase().indexOf(q) !== -1;
+  });
+  var HAD = 200, papar = padan.slice(0, HAD);
+  var kira = function(st) { return senarai.filter(function(f) { return f.statusFail === st; }).length; };
+  $('infoFailAdmin').innerHTML = 'Memaparkan <b>' + papar.length + '</b> daripada ' + padan.length + ' fail' + (padan.length > HAD ? ' (taip carian untuk menapis)' : '') +
+    ' · Jumlah: ' + senarai.length + ' (Aktif ' + kira('AKTIF') + ' · Tutup ' + kira('TUTUP') + ' · Lupus ' + kira('LUPUS') + ')' +
+    '<br>AKTIF & TUTUP: boleh dipinjam · LUPUS: dilihat sahaja · SULIT: prosedur manual (tidak boleh dipinjam melalui FiTSy).';
+  if (!papar.length) { $('jadualFailAdmin').innerHTML = '<tr><td colspan="7" class="kecil" style="text-align:center;padding:30px;">Tiada fail ditemui.</td></tr>'; return; }
+  $('jadualFailAdmin').innerHTML = papar.map(function(f) {
+    var st = { AKTIF: '<span class="tag tag-aktif">AKTIF</span>', TUTUP: '<span class="tag tag-tutup">TUTUP</span>', LUPUS: '<span class="tag tag-lupus">LUPUS</span>' }[f.statusFail];
+    var lokasi = f.pemegang.length ? '<span class="tag tag-out">Di luar</span> <span class="kecil">' + esc(f.pemegang.join(', ')) + '</span>' : '<span class="kecil">Di rak</span>';
+    var K = esc(f.kod), tindakan = '';
+    if (f.statusFail !== 'LUPUS') {
+      tindakan += '<button type="button" class="btn btn-outline btn-xs" data-act="editFail" data-kod="' + K + '">Kemaskini</button>';
+      tindakan += f.statusFail === 'AKTIF'
+        ? '<button type="button" class="btn btn-amber btn-xs" data-act="statusFail" data-status="TUTUP" data-kod="' + K + '">Tutup</button>'
+        : '<button type="button" class="btn btn-green btn-xs" style="min-height:30px" data-act="statusFail" data-status="AKTIF" data-kod="' + K + '">Buka Semula</button>';
+      tindakan += '<button type="button" class="btn btn-merah btn-xs" data-act="statusFail" data-status="LUPUS" data-kod="' + K + '">Lupus</button>';
+    } else tindakan = '<span class="kecil">—</span>';
+    return '<tr class="' + (f.statusFail === 'LUPUS' ? 'redup' : '') + '">' +
+      '<td class="kod">' + K + '</td><td class="kecil">' + esc(f.siri || '—') + '</td>' +
+      '<td>' + (f.peringkat === 'SULIT' ? '<span class="tag tag-sulit">SULIT</span>' : '<span class="kecil">TERBUKA</span>') + '</td>' +
+      '<td>' + esc(f.perkara || '—') + (f.kemaskini ? '<div class="kecil">' + esc(f.kemaskini) + '</div>' : '') + '</td>' +
+      '<td>' + st + '</td><td>' + lokasi + '</td><td class="tindakan">' + tindakan + '</td></tr>';
+  }).join('');
+}
+
+function cariFailAdmin(kod) {
+  return (S.admin.fail || []).filter(function(f) { return f.kod === kod; })[0];
+}
+
+function borangFail(kod) {
+  var f = kod ? cariFailAdmin(kod) : null;
+  var html =
+    '<div class="baris2">' +
+      '<div class="field"><label for="ffKod">Kod Fail</label><input type="text" id="ffKod" value="' + esc(f ? f.kod : '') + '"' + (f ? ' readonly' : '') + ' placeholder="cth. JKNM.BPF.600-5/1"></div>' +
+      '<div class="field"><label for="ffSiri">Siri Klasifikasi</label><input type="text" id="ffSiri" value="' + esc(f ? f.siri : '') + '" placeholder="cth. 600"></div>' +
+    '</div>' +
+    '<div class="field"><label for="ffPeringkat">Peringkat</label><select id="ffPeringkat">' +
+      ['TERBUKA', 'SULIT'].map(function(x) { return '<option' + ((f ? f.peringkat : 'TERBUKA') === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') +
+    '</select></div>' +
+    '<div class="field"><label for="ffPerkara">Tajuk / Perkara Fail</label><textarea id="ffPerkara">' + esc(f ? f.perkara : '') + '</textarea></div>' +
+    (f ? '<div class="kecil" style="color:var(--muted);font-size:.76rem;">Kod fail tidak boleh ditukar kerana ia digunakan dalam rekod pergerakan.</div>'
+       : '<div class="kecil" style="color:var(--muted);font-size:.76rem;">Fail baharu didaftarkan dengan status <b>AKTIF</b>. Fail SULIT hanya dipaparkan kepada Penjaga Fail Sulit dan tidak boleh dipinjam melalui FiTSy.</div>');
+  bukaBorang(f ? 'Kemaskini Fail' : 'Buka Fail Baharu', html, f ? 'Simpan Perubahan' : 'Daftar Fail', function() {
+    var data = { siri: nilai('ffSiri'), peringkat: $('ffPeringkat').value, perkara: nilai('ffPerkara') };
+    if (f) data.kodAsal = f.kod; else data.kod = nilai('ffKod');
+    return panggilAPI('adminSimpanFail', { fail: data }).then(function(res) {
+      S.admin.fail = res.senarai; renderFailAdmin(); toast('✅ ' + res.mesej, 'success'); segarSenyap();
+    });
+  });
+}
+
+function tukarStatusFail(kod, status, btn) {
+  var f = cariFailAdmin(kod); if (!f) return;
+  var teks = {
+    TUTUP: ['Tutup fail ' + kod + '?', 'Fail TUTUP masih boleh dipinjam dan dipulangkan seperti biasa. Status boleh dibuka semula kemudian.', 'Ya, Tutup Fail'],
+    AKTIF: ['Buka semula fail ' + kod + '?', 'Status fail akan kembali AKTIF.', 'Ya, Buka Semula'],
+    LUPUS: ['Lupuskan fail ' + kod + '?', 'Fail LUPUS masih dipaparkan untuk rujukan tetapi TIDAK BOLEH dipinjam lagi. Tindakan ini KEKAL dan tidak boleh dibatalkan.', 'Ya, Lupuskan']
+  }[status];
+  tanya(teks[0], teks[1], teks[2]).then(function(ok) {
+    if (!ok) return;
+    sibuk(btn, '...');
+    panggilAPI('adminStatusFail', { kod: kod, status: status }).then(function(res) {
+      S.admin.fail = res.senarai; renderFailAdmin(); toast('✅ ' + res.mesej, 'success'); segarSenyap();
+    }).catch(function(err) { siap(btn); ralatTindakan(err); });
+  });
 }
 </script>
 <script>
