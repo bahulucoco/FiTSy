@@ -553,10 +553,6 @@
             Status menjadi <b>Pulang - Belum Disahkan</b> sehingga disusun &amp; disahkan oleh Penjaga Bilik Fail.
           </div>
           <div class="toolbar">
-            <div id="kotakSkopPulang" class="pills" hidden>
-              <button type="button" class="pill active" data-skop="SAYA">Pinjaman Saya</button>
-              <button type="button" class="pill" data-skop="SEMUA">Semua Pinjaman Aktif</button>
-            </div>
             <div class="grow"></div>
             <div id="kotakPilihPulang" class="pilih-bar" hidden>
               <label class="pilih-semua"><input type="checkbox" class="cb" id="cbPilihSemua"> Pilih Semua</label>
@@ -694,7 +690,7 @@ var MQ_KOMPUTER = window.matchMedia('(min-width: 900px) and (hover: hover) and (
 var S = {
   data: null, token: '', bakul: [],
   cariCache: [], pulangCache: [], sahCache: [], jejakCache: [],
-  skopPulang: 'SAYA', modJejak: 'LUAR', tab: 'PINJAM', pilihPulang: {}, admin: { pegawai: null, fail: null, peranan: [] },
+  modJejak: 'LUAR', tab: 'PINJAM', pilihPulang: {}, admin: { pegawai: null, fail: null, peranan: [] },
   param: { kod: '', jilid: '', tab: '' }, sudahParam: false,
   emelOTP: '', introAktif: false, pemasaIntro: null, pemasaToast: null, pemasaLambat: null, pemasaSemula: null, fon: 15
 };
@@ -960,7 +956,6 @@ function pasangPendengar() {
   $('inputCari').addEventListener('input', tapisCari);
   $('btnHantarPinjam').addEventListener('click', hantarPinjam);
   /* Pulang / Sah / Jejak */
-  document.querySelectorAll('[data-skop]').forEach(function(b) { b.addEventListener('click', function() { tukarSkopPulang(b.dataset.skop); }); });
   document.querySelectorAll('[data-jejak]').forEach(function(b) { b.addEventListener('click', function() { tukarModJejak(b.dataset.jejak); }); });
   $('btnPulangDipilih').addEventListener('click', function() { pulangDipilih(this); });
   $('cbPilihSemua').addEventListener('change', function() { pilihSemuaPulang(this.checked); });
@@ -1154,8 +1149,7 @@ function paparApp() {
   badge.className = 'role-badge' + (utama !== 'ANGGOTA' ? ' penjaga' : '');
   $('navPengesahan').hidden = !d.isPenjaga;
   $('kotakWakil').hidden = !d.isPenjaga;
-  $('kotakSkopPulang').hidden = !d.isPenjaga;
-  if (d.isPenjaga) isiWakil(); else S.skopPulang = 'SAYA';
+  if (d.isPenjaga) isiWakil();
   $('navFail').textContent = d.senaraiFail.filter(function(f) { return f.peringkat !== 'SULIT'; }).length;
   kemasKiniNavAdmin();
 
@@ -1383,12 +1377,6 @@ function hantarPinjam() {
 }
 
 /* ==================== PULANG ==================== */
-function tukarSkopPulang(skop) {
-  S.skopPulang = skop;
-  document.querySelectorAll('[data-skop]').forEach(function(b) { b.classList.toggle('active', b.dataset.skop === skop); });
-  renderPulang();
-}
-
 function kadTarikh(item) {
   return '📅 Pinjam: ' + esc(item.tarikhPinjamStr) + (item.tujuan ? ' • ' + esc(item.tujuan) : '');
 }
@@ -1396,10 +1384,8 @@ function kadTarikh(item) {
 function renderPulang() {
   if (!S.data) return;
   var d = S.data, bekas = $('senaraiPulang');
-  var semua = d.isPenjaga && S.skopPulang === 'SEMUA';
-  S.pulangCache = d.rekodBelumSelesai.filter(function(x) {
-    return semua ? x.statusSemasa === 'DALAM PINJAMAN' : x.milikSaya;
-  });
+  /* Hanya fail milik pengguna sendiri: pemulangan mesti dibuat oleh pegawai yang meminjam */
+  S.pulangCache = d.rekodBelumSelesai.filter(function(x) { return x.milikSaya; });
   /* Buang pilihan bagi fail yang tidak lagi boleh dipulangkan */
   var sah = {};
   S.pulangCache.forEach(function(x) { if (x.statusSemasa === 'DALAM PINJAMAN') sah[x.rowIndex] = true; });
@@ -1408,7 +1394,7 @@ function renderPulang() {
   kemasKiniPilihPulang();
 
   if (!S.pulangCache.length) {
-    bekas.innerHTML = '<div class="empty-state">🎉 ' + (semua ? 'Tiada fail dalam pinjaman aktif.' : 'Tiada fail dalam pegangan anda.') + '</div>';
+    bekas.innerHTML = '<div class="empty-state">🎉 ' + 'Tiada fail dalam pegangan anda.' + '</div>';
     return;
   }
   bekas.innerHTML = S.pulangCache.map(function(item, i) {
@@ -1430,7 +1416,6 @@ function renderPulang() {
         '<input type="checkbox" class="cb" data-act="pilihpulang" data-row="' + item.rowIndex + '"' + (dipilih ? ' checked' : '') + ' aria-label="Pilih ' + esc(item.kod) + '">' +
         '<span class="loan-kod">' + esc(item.kod) + jilid + '</span></label>' + tag + '</div>' +
       '<div class="loan-perkara">' + esc(item.perkara || '-') + '</div>' +
-      (semua ? '<div style="font-size:.76rem;font-weight:800;color:var(--navy);margin-bottom:4px;">👤 ' + esc(item.nama) + '</div>' : '') +
       '<div class="loan-meta">' + kadTarikh(item) + '</div>' +
       '<button type="button" class="btn btn-gold btn-block" data-act="pulang" data-idx="' + i + '">📥 Pulangkan Fail</button>' +
     '</div>';
