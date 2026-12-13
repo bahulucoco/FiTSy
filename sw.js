@@ -3,7 +3,7 @@
    Tukar nombor VERSI setiap kali fail di GitHub dikemas kini supaya
    semua peranti memuat turun versi terbaharu.
    ===================================================================== */
-var VERSI = 'fitsy-v9.0';
+var VERSI = 'fitsy-v9.1';
 var ASET = [
   './',
   './index.html',
@@ -36,9 +36,9 @@ self.addEventListener('fetch', function(e) {
 
   var halaman = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('config.js') || url.pathname.endsWith('/');
   if (halaman) {
-    /* Rangkaian dahulu supaya kemas kini terus diterima; simpanan jika luar talian */
+    /* Rangkaian dahulu (tanpa cache pelayar) supaya versi terkini sentiasa diterima; simpanan jika luar talian */
     e.respondWith(
-      fetch(req).then(function(res) {
+      fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }).then(function(res) {
         var salin = res.clone();
         caches.open(VERSI).then(function(c) { c.put(req, salin); });
         return res;
